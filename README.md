@@ -1,73 +1,113 @@
-# Meal Hut - An E-commerce React App.
+# Meal Hut — Online Ecommerce Store
 
-Demo here: [click me](https://meal-hut.netlify.app/).
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Hosting-FFCA28?logo=firebase&logoColor=black)
+![React Router](https://img.shields.io/badge/React%20Router-6-CA4245?logo=reactrouter&logoColor=white)
+![Live](https://img.shields.io/badge/Live-meal--hut.netlify.app-10B981?style=flat-square)
 
-An E commerce platform made using React JS, Context Api, Firebase (authentication) and more details in the below.
+**Live demo:** [meal-hut.netlify.app](https://meal-hut.netlify.app/)
 
-The application is composed of the following Features:
+Meal Hut is a responsive food ecommerce demo built with React, Context API, and Firebase. Browse meals by category, read food stories, sign in, manage your basket, and walk through a multi-step delivery and confirmation flow.
 
-### Description
+## Features
 
-* A landing page with fresh minimalistic design, with the major categories of items.
-* Whole site are Responsive.
-* A quick peek Components where 6 products of each categories are on display. 
-* A page with Sign-in and Sign-out components. User can sign in or sign out.
-* Has a news components where user can read blogs about food and meals.
-* Has a cart feature which opens up and displays the items selected in a summary, also has a checkout button.
-* The cart component also allows to edit the contents of the items selected.
-* Check out features are yet to be integrated into the appplication.
-* When you are ready to checkout oviously you have to logged in user. otherwise can log in or sign up .
+- **Fresh landing page** with hero, service highlights, featured categories, and news.
+- **Quick peek sections** — six items from each category on the home page.
+- **Category browsing** — breakfast, lunch, dinner, and all meals pages.
+- **Meal details** with quantity controls and add-to-cart.
+- **Slide-out cart** — review items, adjust quantities, see totals, and continue to checkout.
+- **Delivery details & order confirmation** steps.
+- **Firebase authentication** — email/password sign up, sign in, and sign out.
+- **Protected routes** — checkout pages require a signed-in user.
+- **Fully responsive** layout for mobile, tablet, and desktop.
 
+## Screenshots
 
-### Firebase 
+| Home | Meal details |
+| --- | --- |
+| ![Home page](./homepage.png) | ![Details page](./detailspage.png) |
 
-* As of this moment I am using firebase for user authentication.
-* User can create an account name, email and password . 
-* and also User can continue with google sign account.
-* Next time Every user can view this sitw usign previous logged in information;
+| Cart | Checkout |
+| --- | --- |
+| ![Cart page](./cartpage.png) | ![Checkout page](./checkoutpage.png) |
 
+More screens: `loginpage.png`, `mealpage.png`, `deliverypage.png`.
 
+## Tech stack
 
-### Technology Used
-* React
-* React Router
-* Plain CSS (For Responsive)
-* Context Api
-* Hooks
-* Firebase
+| Area | Tools |
+| --- | --- |
+| UI | React, React Router DOM, React Icons |
+| State | React Context API for cart and auth |
+| Auth | Firebase Authentication |
+| Hosting | Netlify (`meal-hut.netlify.app`) |
+| Tooling | Create React App, Firebase CLI (`firebase.json`, `.firebaserc`) |
 
+## Getting started
 
-### Home page
-![home](https://raw.githubusercontent.com/Hassan252927/Online-Ecommerce-Store/master/homepage.png)
+### 1. Install
 
+```bash
+npm install
+```
 
-### Meals page
-![meal](https://raw.githubusercontent.com/Hassan252927/Online-Ecommerce-Store/master/mealpage.png)
+### 2. Add Firebase configuration
 
+Create a Firebase project, enable **Email/Password** authentication, and add a web app. Put the config values in your environment file (for CRA, prefix them with `REACT_APP_`):
 
-### Login page
-![login](https://raw.githubusercontent.com/Hassan252927/Online-Ecommerce-Store/master/loginpage.png)
+```env
+REACT_APP_FIREBASE_API_KEY=...
+REACT_APP_FIREBASE_AUTH_DOMAIN=your-app.firebaseapp.com
+REACT_APP_FIREBASE_PROJECT_ID=your-app
+REACT_APP_FIREBASE_STORAGE_BUCKET=your-app.appspot.com
+REACT_APP_FIREBASE_MESSAGING_SENDER_ID=...
+REACT_APP_FIREBASE_APP_ID=...
+```
 
+If your fork stores config in a JS module (see `firebase.manager.js`), update that file instead.
 
-### Cart page
-![cart](https://raw.githubusercontent.com/Hassan252927/Online-Ecommerce-Store/master/cartpage.png)
+### 3. Run
 
+```bash
+npm start
+```
 
-### details page
-![details](https://raw.githubusercontent.com/Hassan252927/Online-Ecommerce-Store/master/detailspage.png)
+Open [http://localhost:3000](http://localhost:3000).
 
+### Build & deploy
 
-### delivery details page
-![delivery-details](https://raw.githubusercontent.com/Hassan252927/Online-Ecommerce-Store/master/deliverypage.png)
+```bash
+npm run build
+npx firebase deploy
+```
 
+The project is also configured to build on Netlify.
 
-### check out page
-![check out](https://raw.githubusercontent.com/Hassan252927/Online-Ecommerce-Store/master/checkoutpage.png)
+## Project structure
 
+```text
+Online-Ecommerce-Store/
+├── public/
+├── src/
+│   ├── Components/
+│   │   ├── Choose/            # Featured categories
+│   │   ├── ConfirmPage/       # Order confirmation
+│   │   ├── DeliveryDetails/   # Delivery form
+│   │   ├── FreshFruits/       # Quick peek sections
+│   │   ├── Header/, Footer/, Navbar/
+│   │   ├── MealDetails/, Meals/
+│   │   ├── News/, Services/
+│   │   └── PrivateRoute/      # Auth guard
+│   ├── Pages/
+│   │   ├── Home/, Cart/, Login/, Signup/
+│   ├── utilities/             # Food data + helpers
+│   └── images/
+├── firebase.json
+├── firebase.manager.js
+└── package.json
+```
 
+## Notes
 
-
-
-
-``` For more information visit live link ``` 
-``` Thank you dear , for spent your valueable time here ```
+- Firebase is used for authentication; menu data is bundled locally in `src/utilities/foodInfo.js`.
+- This is a front-end demo, so order checkout does not charge a payment provider.
